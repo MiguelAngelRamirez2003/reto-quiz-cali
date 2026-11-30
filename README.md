@@ -8,7 +8,7 @@ historial de partidas y clasificación de las cinco mejores.
 
 | Integrante | Aporte |
 |---|---|
-| Miguel Angel Ramirez Villani | _completar (ejemplo: estructura del repositorio, banco de preguntas, ...)_ |
+| Miguel Angel Ramirez Villani | _Integración y organización del proyecto. Unificación de la estructura del código en src/, actualización de archivos del proyecto, eliminación de la versión duplicada trivia_calena/, revisión del funcionamiento de la aplicación y ejecución de pruebas unitarias para verificar la lógica del juego._ |
 | Luisa Fernanda Zuñiga Campo | _completar_ |
 | Jose David Celorio Angulo | _completar_ |
 
