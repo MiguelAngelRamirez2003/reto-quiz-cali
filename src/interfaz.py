@@ -2,7 +2,7 @@
 import tkinter as tk
 from tkinter import messagebox
 
-from src.modelos import Partida, validar_alias
+from src.modelos import AliasInvalido, Partida
 
 
 class App:
@@ -35,28 +35,28 @@ class App:
         self.entrada.insert(0, self.ultimo_alias)
         self.entrada.pack(pady=5)
         self.entrada.focus()
-        self.msg = tk.Label(self.raiz, text="", fg="red", font=("Arial", 11))
+        self.msg = tk.Label(self.raiz, text="", fg="red", font=("Arial", 11), wraplength=450)
         self.msg.pack()
         tk.Button(self.raiz, text="Iniciar partida", font=("Arial", 12),
                   command=self.iniciar).pack(pady=10)
         self.on_enter = self.iniciar
 
     def iniciar(self):
-        alias = validar_alias(self.entrada.get())
-        if alias is None:
-            self.msg.config(text="Escribe un alias válido de 2 a 20 caracteres.")
+        try:
+            self.partida = Partida(self.entrada.get(), self.preguntas)
+        except AliasInvalido as error:
+            self.msg.config(text=str(error))
             self.entrada.focus()
             return
-        self.ultimo_alias = alias
-        self.partida = Partida(alias, self.preguntas)
+        self.ultimo_alias = self.partida.alias
         self.mostrar_pregunta()
 
     # ---------------- JUEGO ----------------
     def mostrar_pregunta(self):
         self.limpiar()
-        p = self.partida.pregunta_actual()
+        p = self.partida.pregunta_actual
         tk.Label(self.raiz,
-                 text=f"Pregunta {self.partida.numero_actual()} de {self.partida.total}",
+                 text=f"Pregunta {self.partida.numero_actual} de {self.partida.total}",
                  font=("Arial", 11, "bold")).pack(pady=(15, 5))
         tk.Label(self.raiz, text=p.enunciado, font=("Arial", 14),
                  wraplength=480, justify="left").pack(pady=10, padx=20)
@@ -102,7 +102,7 @@ class App:
         if acierto:
             self.resultado.config(text="¡Correcto! +10 puntos", fg="green")
         else:
-            correcta = self.partida.pregunta_actual().texto_correcto
+            correcta = self.partida.pregunta_actual.texto_correcto
             self.resultado.config(
                 text=f"Incorrecto. La respuesta correcta era: {correcta}", fg="red")
         self.btn_siguiente.config(state="normal")
@@ -112,7 +112,7 @@ class App:
         if not self.partida.ya_respondida():
             return
         self.partida.siguiente()
-        if self.partida.terminada():
+        if self.partida.terminada:
             self.mostrar_final()
         else:
             self.mostrar_pregunta()
