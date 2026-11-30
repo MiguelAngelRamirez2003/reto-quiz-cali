@@ -3,6 +3,7 @@ import tkinter as tk
 from tkinter import messagebox
 
 from src.modelos import AliasInvalido, Partida
+from src.almacenamiento import guardar_resultado, obtener_clasificacion, ErrorDatos
 
 
 class App:
@@ -11,6 +12,7 @@ class App:
         self.preguntas = preguntas
         self.partida = None
         self.ultimo_alias = ""
+        self.resultado_registrado = False
         self.on_enter = lambda: None
 
         raiz.title("Trivia Caleña")
@@ -49,6 +51,7 @@ class App:
             self.entrada.focus()
             return
         self.ultimo_alias = self.partida.alias
+        self.resultado_registrado = False
         self.mostrar_pregunta()
 
     # ---------------- JUEGO ----------------
@@ -121,17 +124,138 @@ class App:
     def mostrar_final(self):
         self.limpiar()
         p = self.partida
-        tk.Label(self.raiz, text="¡Partida terminada!", font=("Arial", 20, "bold")).pack(pady=(30, 10))
-        tk.Label(self.raiz, text=f"Jugador: {p.alias}", font=("Arial", 13)).pack()
-        tk.Label(self.raiz, text=f"Aciertos: {p.aciertos}", font=("Arial", 14)).pack(pady=2)
-        tk.Label(self.raiz, text=f"Errores: {p.errores}", font=("Arial", 14)).pack(pady=2)
-        tk.Label(self.raiz, text=f"Puntaje: {p.puntaje} / 100",
-                 font=("Arial", 16, "bold")).pack(pady=10)
-        # Dias 8 y 9: aqui se guardara el resultado y se mostrara la clasificacion.
-        btn = tk.Button(self.raiz, text="Jugar de nuevo", font=("Arial", 12),
-                        command=self.mostrar_inicio)
-        btn.pack(pady=10)
+
+        # Guardar el resultado de la partida
+        if not self.resultado_registrado:
+            try:
+                guardar_resultado({
+                    "alias": p.alias,
+                    "aciertos": p.aciertos,
+                    "errores": p.errores,
+                    "puntaje": p.puntaje
+                })
+                mensaje_guardado = "Resultado guardado correctamente."
+
+            except ErrorDatos as error:
+                mensaje_guardado = f"No se pudo guardar el resultado: {error}"
+
+            self.resultado_registrado = True
+
+        else:
+            mensaje_guardado = "Resultado de la partida."
+
+        tk.Label(
+            self.raiz,
+            text="¡Partida terminada!",
+            font=("Arial", 20, "bold")
+        ).pack(pady=(30, 10))
+
+        tk.Label(
+            self.raiz,
+            text=f"Jugador: {p.alias}",
+            font=("Arial", 13)
+        ).pack()
+
+        tk.Label(
+            self.raiz,
+            text=f"Aciertos: {p.aciertos}",
+            font=("Arial", 14)
+        ).pack(pady=2)
+
+        tk.Label(
+            self.raiz,
+            text=f"Errores: {p.errores}",
+            font=("Arial", 14)
+        ).pack(pady=2)
+
+        tk.Label(
+            self.raiz,
+            text=f"Puntaje: {p.puntaje} / 100",
+            font=("Arial", 16, "bold")
+        ).pack(pady=10)
+
+        tk.Label(
+            self.raiz,
+            text=mensaje_guardado,
+            font=("Arial", 10),
+            wraplength=450
+        ).pack(pady=5)
+
+        tk.Button(
+            self.raiz,
+            text="Ver clasificación",
+            font=("Arial", 12),
+            command=self.mostrar_clasificacion
+        ).pack(pady=5)
+
+        btn = tk.Button(
+            self.raiz,
+            text="Jugar de nuevo",
+            font=("Arial", 12),
+            command=self.mostrar_inicio
+        )
+        btn.pack(pady=5)
         btn.focus()
+
+        self.on_enter = self.mostrar_inicio
+
+    # ---------------- CLASIFICACION ----------------
+    def mostrar_clasificacion(self):
+        self.limpiar()
+
+        tk.Label(
+            self.raiz,
+            text="TOP 5 - CLASIFICACIÓN",
+            font=("Arial", 20, "bold")
+        ).pack(pady=(25, 15))
+
+        try:
+            clasificacion = obtener_clasificacion()
+
+            if not clasificacion:
+                tk.Label(
+                    self.raiz,
+                    text="Todavía no hay partidas registradas.",
+                    font=("Arial", 12)
+                ).pack(pady=20)
+
+            else:
+                for posicion, registro in enumerate(clasificacion, start=1):
+                    texto = (
+                        f"{posicion}. {registro['alias']}  |  "
+                        f"{registro['puntaje']} puntos"
+                    )
+
+                    tk.Label(
+                        self.raiz,
+                        text=texto,
+                        font=("Arial", 13, "bold"),
+                        anchor="w"
+                    ).pack(fill="x", padx=40, pady=5)
+
+        except ErrorDatos as error:
+            tk.Label(
+                self.raiz,
+                text=f"No se pudo cargar la clasificación: {error}",
+                fg="red",
+                font=("Arial", 11),
+                wraplength=450
+            ).pack(pady=15)
+
+        tk.Button(
+            self.raiz,
+            text="Volver al resultado",
+            font=("Arial", 12),
+            command=self.mostrar_final
+        ).pack(pady=10)
+
+        tk.Button(
+            self.raiz,
+            text="Jugar de nuevo",
+            font=("Arial", 12),
+            command=self.mostrar_inicio
+        ).pack(pady=5)
+
         self.on_enter = self.mostrar_inicio
 
 

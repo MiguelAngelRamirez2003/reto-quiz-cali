@@ -65,15 +65,53 @@ tests/test_partida.py    pruebas unitarias
 
 ## Pruebas manuales (P1 a P7)
 
-| ID | Resultado esperado | Resultado obtenido | ¿Coincide? |
+Las pruebas manuales se realizaron con el objetivo de verificar el funcionamiento de la aplicación, la validación de entradas, el cálculo de puntajes, la persistencia de los resultados y el manejo de errores relacionados con el historial.
+
+| ID | Resultado esperado | Resultado obtenido | Estado |
 |---|---|---|---|
-| P1 | Alias vacío o con espacios: no inicia y pide un alias válido | _pendiente_ | |
-| P2 | No avanza sin seleccionar; varios clics en Confirmar suman solo 10 | _pendiente_ | |
-| P3 | 7 aciertos, 3 errores, 70 puntos; se guarda un solo registro | _pendiente_ | |
-| P4 | Jugar de nuevo con todo incorrecto: 0 puntos y se conserva la partida anterior | _pendiente_ | |
-| P5 | Con 50, 90, 90, 20, 80 y 100: aparecen 100, 90, 90, 80 y 50 (empate: primero el registrado antes) | _pendiente_ | |
-| P6 | En una copia sin historial: abre sin error y guarda la primera partida | _pendiente_ | |
-| P7 | Fallo de lectura o guardado: mensaje claro, sin sobrescribir el historial | _pendiente_ | |
+| P1 | Un alias vacío o compuesto por espacios no permite iniciar la partida y solicita un alias válido. | La aplicación rechazó el alias inválido y solicitó ingresar uno válido. | Aprobado |
+| P2 | No permite avanzar sin seleccionar una respuesta. La confirmación de una respuesta no puede generar puntos repetidos. | Se verificó que es necesario seleccionar una opción para continuar y que una respuesta confirmada no puede puntuarse nuevamente. | Aprobado |
+| P3 | Una partida con 7 respuestas correctas y 3 incorrectas obtiene 70 puntos y genera un único registro. | Se verificó el resultado de 70 puntos y su registro en el historial. | Aprobado |
+| P4 | Una nueva partida con todas las respuestas incorrectas obtiene 0 puntos, sin eliminar la partida anterior. | Se comprobó la partida con 0 puntos y la conservación de los registros anteriores. | Aprobado |
+| P5 | El TOP 5 muestra los cinco mejores puntajes en orden descendente, respetando el orden de registro en caso de empate. | Se verificó la clasificación, el orden de los puntajes, el desempate por consecutivo y la limitación a cinco resultados. | Aprobado |
+| P6 | La aplicación inicia sin un historial previo y guarda correctamente la primera partida. | Se verificó el funcionamiento sin historial previo y la generación del primer registro. | Aprobado |
+| P7 | Los errores de lectura o escritura se informan claramente y no provocan la pérdida o sobrescritura del historial. | Se probaron un JSON corrupto y un fallo de escritura. La aplicación informó los errores y se verificó la conservación del historial original. | Aprobado |
+
+### Evidencias de las pruebas
+
+#### P1 — Validación del alias
+
+![P1 - Alias inválido](evidencias/P1_alias_vacio.png)
+
+#### P2 — Validación de respuestas
+
+![P2 - No permite avanzar sin selección](evidencias/P2_sin_seleccion.png)
+
+#### P3 — Cálculo y registro del puntaje
+
+![P3 - Resultado de 70 puntos](evidencias/P3.png)
+
+#### P4 — Reinicio de la partida
+
+![P4 - Resultado de 0 puntos](evidencias/P4.png)
+
+![P4 - Historial conservado](evidencias/P4_registro.png)
+
+#### P5 — Clasificación TOP 5
+
+![P5 - Clasificación TOP 5](evidencias/P5_6_registros.png)
+
+![P5 - Clasificación TOP 5](evidencias/P5_top_5.png)
+
+#### P6 — Historial inexistente
+
+![P6 - Primer registro](evidencias/P6.png)
+
+#### P7 — Manejo de errores y protección del historial
+
+![P7 - Error de JSON corrupto](evidencias/P7_JSON_corrupto.png)
+
+![P7 - Error de escritura](evidencias/P7_error_escritura.png)
 
 ## Paradigma y estructuras utilizadas
 
