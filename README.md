@@ -81,11 +81,11 @@ Las pruebas manuales se realizaron con el objetivo de verificar el funcionamient
 
 #### P1 — Validación del alias
 
-![P1 - Alias inválido](evidencias/P1_alias_vacio.png)
+![P1 - Alias inválido](evidencias/P1.png)
 
 #### P2 — Validación de respuestas
 
-![P2 - No permite avanzar sin selección](evidencias/P2_sin_seleccion.png)
+![P2 - No permite avanzar sin selección](evidencias/P2.png)
 
 #### P3 — Cálculo y registro del puntaje
 
@@ -95,13 +95,13 @@ Las pruebas manuales se realizaron con el objetivo de verificar el funcionamient
 
 ![P4 - Resultado de 0 puntos](evidencias/P4.png)
 
-![P4 - Historial conservado](evidencias/P4_registro.png)
+![P4 - Historial conservado](evidencias/P4_2.png)
 
 #### P5 — Clasificación TOP 5
 
-![P5 - Clasificación TOP 5](evidencias/P5_6_registros.png)
+![P5 - Clasificación TOP 5](evidencias/P5_2.png)
 
-![P5 - Clasificación TOP 5](evidencias/P5_top_5.png)
+![P5 - Consecutivos](evidencias/P5.png)
 
 #### P6 — Historial inexistente
 
@@ -109,9 +109,9 @@ Las pruebas manuales se realizaron con el objetivo de verificar el funcionamient
 
 #### P7 — Manejo de errores y protección del historial
 
-![P7 - Error de JSON corrupto](evidencias/P7_JSON_corrupto.png)
+![P7 - Error de JSON corrupto](evidencias/P7_2.png)
 
-![P7 - Error de escritura](evidencias/P7_error_escritura.png)
+![P7 - Error de escritura](evidencias/P7.png)
 
 ## Paradigma y estructuras utilizadas
 
