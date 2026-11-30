@@ -8,7 +8,7 @@ historial de partidas y clasificación de las cinco mejores.
 
 | Integrante | Aporte |
 |---|---|
-| Miguel Angel Ramirez Villani | _ Integración y organización del proyecto. Unificación de la estructura del código en src/, eliminación de archivos y estructuras duplicadas, revisión del funcionamiento general de la aplicación, verificación de la lógica de almacenamiento del historial y clasificación TOP 5, ejecución y validación de pruebas unitarias y manuales (P1–P7), comprobación del manejo de errores de lectura y escritura de archivos JSON, documentación de resultados y organización de las evidencias de pruebas en el README._ |
+| Miguel Angel Ramirez Villani | _Integración y organización del proyecto. Unificación de la estructura del código en src/, eliminación de archivos y estructuras duplicadas, revisión del funcionamiento general de la aplicación, verificación de la lógica de almacenamiento del historial y clasificación TOP 5, ejecución y validación de pruebas unitarias y manuales (P1–P7), comprobación del manejo de errores de lectura y escritura de archivos JSON, documentación de resultados y organización de las evidencias de pruebas en el README._ |
 | Luisa Fernanda Zuñiga Campo | _completar_ |
 | Jose David Celorio Angulo | _completar_ |
 
