@@ -9,7 +9,7 @@ historial de partidas y clasificación de las cinco mejores.
 | Integrante | Aporte |
 |---|---|
 | Miguel Angel Ramirez Villani | _Integración y organización del proyecto. Unificación de la estructura del código en src/, eliminación de archivos y estructuras duplicadas, revisión del funcionamiento general de la aplicación, verificación de la lógica de almacenamiento del historial y clasificación TOP 5, ejecución y validación de pruebas unitarias y manuales (P1–P7), comprobación del manejo de errores de lectura y escritura de archivos JSON, documentación de resultados y organización de las evidencias de pruebas en el README._ |
-| Luisa Fernanda Zuñiga Campo | _completar_ |
+| Luisa Fernanda Zuñiga Campo | Diseño del boceto de las cuatro pantallas de la interfaz. Desarrollo de la primera versión de la lógica del juego (clases Pregunta y Partida, validación del alias, cálculo de aciertos, errores y puntaje) con su ejecución por consola y sus pruebas unitarias, cuyas validaciones se integraron en src/modelos.py. Revisión general del proyecto del día 7 con lista de hallazgos (docs/revision_dia7.md). Limpieza del repositorio: eliminación de desktop.ini, ajuste del .gitignore y reubicación del boceto en docs/. Prueba de la entrega final desde una carpeta limpia para confirmar que la aplicación y las pruebas unitarias arrancan con las instrucciones del README. |
 | Jose David Celorio Angulo | _completar_ |
 
 Si algo se programó entre varios, indíquenlo aquí con los nombres de quienes participaron.
