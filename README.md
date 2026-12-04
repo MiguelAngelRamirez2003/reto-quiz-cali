@@ -8,11 +8,11 @@ historial de partidas y clasificación de las cinco mejores.
 
 | Integrante | Aporte |
 |---|---|
-| Miguel Angel Ramirez Villani | _Integración y organización del proyecto. Unificación de la estructura del código en src/, eliminación de archivos y estructuras duplicadas, revisión del funcionamiento general de la aplicación, verificación de la lógica de almacenamiento del historial y clasificación TOP 5, ejecución y validación de pruebas unitarias y manuales (P1–P7), comprobación del manejo de errores de lectura y escritura de archivos JSON, documentación de resultados y organización de las evidencias de pruebas en el README._ |
+| Miguel Angel Ramirez Villani | _Integración y organización del proyecto. Unificación de la estructura del código en src/, eliminación de archivos y estructuras duplicadas, revisión del funcionamiento general de la aplicación, verificación de la lógica de almacenamiento del historial y clasificación TOP 5, ejecución y validación de pruebas unitarias y manuales (P1–P7), comprobación del manejo de errores de lectura y escritura de archivos JSON, documentación de resultados y organización de las evidencias de pruebas en el README. Implementación de 10 preguntas aleatorias sin repetición a partir del banco de 25 preguntas disponibles. Cada nueva partida puede presentar una combinación diferente de preguntas, revision final del README._ |
 | Luisa Fernanda Zuñiga Campo | Diseño del boceto de las cuatro pantallas de la interfaz. Desarrollo de la primera versión de la lógica del juego (clases Pregunta y Partida, validación del alias, cálculo de aciertos, errores y puntaje) con su ejecución por consola y sus pruebas unitarias, cuyas validaciones se integraron en src/modelos.py. Revisión general del proyecto del día 7 con lista de hallazgos (docs/revision_dia7.md). Limpieza del repositorio: eliminación de desktop.ini, ajuste del .gitignore y reubicación del boceto en docs/. Prueba de la entrega final desde una carpeta limpia para confirmar que la aplicación y las pruebas unitarias arrancan con las instrucciones del README. |
 | Jose David Celorio Angulo | Mejoramiento de la interfaz gráfica con Tkinter. Incorporación del botón «Ver clasificación» en la pantalla de inicio para consultar el TOP 5 sin necesidad de iniciar una partida. Implementación del botón «Volver» en la pantalla de clasificación para regresar a la pantalla desde la que se ingresó, ya sea el inicio o el resultado de la partida. Ajuste de la navegación mediante la tecla Enter para mantener el comportamiento correspondiente a cada pantalla |
 
-Si algo se programó entre varios, indíquenlo aquí con los nombres de quienes participaron.
+
 
 ## Tema y lenguaje
 
@@ -44,12 +44,14 @@ python -m unittest discover -v
 Incluye U1, U2 y U3 (`PruebasObligatorias`) y otras pruebas de la lógica (0, 70 y 100 puntos,
 alias inválidos, opción fuera de rango, carga del banco de preguntas).
 
-Resultado más reciente: _pegar aquí la última línea de la salida (por ejemplo `Ran 15 tests ... OK`)_.
+Resultado más reciente: _Ran 16 tests in 0.003s
+
+OK_.
 
 ## Ubicación de los datos
 
-- `data/preguntas.json`: banco de 25 preguntas. Cada partida usa las primeras 10, en orden fijo.
-- `data/resultados.json`: historial de partidas _(se agrega en los días 8 y 9; actualizar esta línea al terminar)_.
+- `data/preguntas.json`: banco de 25 preguntas. Cada partida usa 10, en orden aleatorio.
+- `data/resultados.json`: almacena el historial de partidas finalizadas, incluyendo los resultados de los jugadores. Se utiliza para recuperar los resultados y generar la clasificación de las cinco mejores partidas.
 
 ## Estructura del proyecto
 
@@ -61,6 +63,8 @@ src/
   interfaz.py            ventana Tkinter (no calcula puntajes)
 data/preguntas.json
 tests/test_partida.py    pruebas unitarias
+evidencias
+README
 ```
 
 ## Pruebas manuales (P1 a P7)
@@ -122,8 +126,7 @@ Las pruebas manuales se realizaron con el objetivo de verificar el funcionamient
 - **Separación de responsabilidades:** la lógica (`modelos.py`) no conoce la interfaz ni los
   archivos; la interfaz solo le pregunta a `Partida`; `almacenamiento.py` se encarga del JSON.
 - **Estructuras de datos:**
-  - lista de `Pregunta` (el orden es fijo y se recorre por posición);
-  - tupla para las opciones de cada pregunta (no deben cambiar);
+  - lista de `Pregunta` (el orden es aleatorio)
   - diccionario `id de pregunta -> acertó` dentro de `Partida`: garantiza que cada pregunta se
     evalúa una sola vez, y de él se calculan aciertos, errores y puntaje;
   - JSON para persistir datos legibles y fáciles de revisar.
