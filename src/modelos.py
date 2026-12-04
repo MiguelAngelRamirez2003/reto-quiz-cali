@@ -1,5 +1,6 @@
 """Logica del juego: Pregunta y Partida. No usa interfaz grafica ni archivos."""
 from dataclasses import dataclass
+import random
 
 NUM_PREGUNTAS = 10
 OPCIONES_POR_PREGUNTA = 4
@@ -69,7 +70,7 @@ class Partida:
         self.alias = validar_alias(alias)
         if len(preguntas) < cantidad:
             raise ValueError(f"Se necesitan al menos {cantidad} preguntas.")
-        self.preguntas = list(preguntas[:cantidad])  # orden fijo
+        self.preguntas = random.sample(preguntas, cantidad) #orden aleatorio
         self._respuestas = {}  # id de pregunta -> True/False (acerto)
         self._indice = 0       # posicion de la pregunta actual
 

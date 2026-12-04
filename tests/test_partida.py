@@ -116,6 +116,17 @@ class PruebasBanco(unittest.TestCase):
         for p in preguntas:
             self.assertEqual(len(p.opciones), 4)
 
+    def test_partida_selecciona_10_preguntas_sin_repetir(self):
+        preguntas = cargar_preguntas()
+        partida = Partida("Miguel", preguntas)
+
+        ids_seleccionados = [p.id for p in partida.preguntas]
+        ids_banco = {p.id for p in preguntas}
+
+        self.assertEqual(len(partida.preguntas), 10)
+        self.assertEqual(len(set(ids_seleccionados)), 10)
+        self.assertTrue(set(ids_seleccionados).issubset(ids_banco))
+
 
 if __name__ == "__main__":
     unittest.main()
